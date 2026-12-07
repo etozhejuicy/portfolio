@@ -1,82 +1,181 @@
-// Portfolio work-card variant: keep the HTML emitted by items/works.js.
-.card {
-  &-title {
-    font-size: 1.25rem;
-    font-weight: 700;
-    line-height: 1.2;
+// Portfolio cards use the shared card, button and badge UI-kit components.
+.works-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  > .work-list-item {
+    display: flex;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
   }
-  &-work {
-    --card-background-color: light-dark(var(--white), var(--dark-grey-darker-1));
-    --card-color: var(--default-text-color);
-    --card-border-radius: 1rem;
-    overflow: hidden;
+}
+
+.technology-list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  > .technology-tag {
+    height: auto;
+    min-height: 24px;
+    max-width: 100%;
+    margin: 0;
+    padding: 4px 9px;
+    border: 1px solid var(--surface-border);
+    background: color-mix(in srgb, var(--surface) 94%, var(--surface-text));
+    color: var(--surface-text);
+    font-size: 0.75rem;
+    line-height: 1.25;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+}
+
+.card-category {
+  height: auto;
+  min-height: 24px;
+  max-width: 100%;
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.25;
+  white-space: normal;
+}
+
+.card.card-work {
+  --card-background-color: light-dark(var(--white), var(--dark-grey-darker-1));
+  --card-color: var(--surface-text);
+  --card-border-radius: 1rem;
+  --card-border-color: var(--surface-border);
+  --card-padding-x: 0;
+  --card-padding-y: 0;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  overflow: hidden;
+  cursor: pointer;
+  box-shadow: 0 4px 16px rgb(0 0 0 / 5%);
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+
+  &:focus-within {
+    --card-border-color: var(--primary-ink);
+  }
+
+  @media (hover: hover) {
+    &:hover {
+      --card-border-color: var(--primary);
+      box-shadow: 0 10px 24px rgb(0 0 0 / 10%);
+
+      .card-image > img { transform: scale(1.035); }
+    }
+  }
+
+  .card-content {
     display: flex;
     flex-direction: column;
-    box-shadow: 0rem 0.0625rem 0.0469rem 0rem rgba(255, 255, 255, 0.15) inset,
-      0rem -0.0625rem 0.0625rem 0rem rgba(0, 0, 0, 0.33) inset;
-    transition: 0.4s ease;
+    flex: 1;
+    min-width: 0;
+  }
 
-    &:hover {
-      box-shadow: 0rem 0.0625rem 0.0469rem 0rem var(--primary) inset,
-        0rem -0.0625rem 0.0625rem 0rem var(--primary-dark) inset;
-      transform: scale(1.025);
-    }
+  .card-image {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    background: var(--surface);
+    border-bottom: 1px solid var(--surface-border);
 
-    & .card-content {
-      display: flex;
-      flex-direction: column;
-      flex: 1;
-    }
-
-    & .card-image {
-      position: relative;
-      z-index: 1;
+    > img {
+      display: block;
       width: 100%;
-      aspect-ratio: 16 / 9;
-      box-shadow: 0rem 0.0625rem 0.0469rem 0rem rgba(255, 255, 255, 0.15) inset,
-        0rem -0.0625rem 0.0625rem 0rem rgba(0, 0, 0, 0.33) inset;
-      border-radius: calc(var(--card-border-radius, 1rem) / 2);
-      overflow: hidden;
-
-      & > img {
-        position: absolute;
-        top: 0;
-        left: 0;
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-      }
-    }
-
-    & .card-body {
-      display: flex;
-      flex-direction: column;
-      align-items: baseline;
-      flex: 1;
-      font-size: var(--body-font-size);
-
-      @media (min-width: 768px) {
-        min-height: 7rem;
-      }
-    }
-
-    & .card-footer {
-      display: flex;
-      flex-direction: row;
-      align-items: center;
-      justify-content: flex-start;
-      flex-wrap: wrap;
-      gap: 0.75rem;
-      margin-top: auto;
-
-      > .btn {
-        --btn-size: 2.85rem;
-        --btn-padding-x: 0;
-        width: var(--btn-size);
-        height: var(--btn-size);
-      }
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.35s ease;
     }
   }
 
-  &-footer { padding-top: 1rem; }
+  .card-gallery-count {
+    position: absolute;
+    right: 12px;
+    bottom: 12px;
+    background: var(--black);
+    color: var(--white);
+    font-size: 0.75rem;
+  }
+
+  .card-body {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    flex: 1;
+    gap: 10px;
+    padding: 16px;
+    min-width: 0;
+  }
+
+  .card-title {
+    margin: 0;
+    font-size: 1.25rem;
+    font-weight: 700;
+    line-height: 1.25;
+    overflow-wrap: anywhere;
+  }
+
+  .card-description {
+    margin: 0;
+    color: var(--black-80);
+    font-size: 0.9375rem;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+  }
+
+  .technology-list {
+    margin-top: auto;
+  }
+
+  .card-footer {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 16px 16px;
+    border-top: 1px solid var(--surface-border);
+
+    > .btn {
+      --btn-size: 42px;
+      --btn-padding-y: 6px;
+      --btn-font-size: 0.875rem;
+      min-width: 0;
+    }
+
+    > .card-preview-button {
+      --btn-padding-x: 10px;
+      flex: 1 1 auto;
+      gap: 6px;
+      font-weight: 600;
+    }
+
+    > .card-external-link {
+      --btn-padding-x: 0;
+      flex: 0 0 var(--btn-size);
+      width: var(--btn-size);
+      height: var(--btn-size);
+    }
+  }
+
+  @include breakpoint("sm") {
+    .card-body { padding: 12px; }
+    .card-footer { padding: 10px 12px 12px; gap: 6px; }
+    .card-preview-button > i { display: none; }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card.card-work, .card.card-work .card-image > img { transition: none; }
+  .card.card-work:hover .card-image > img { transform: none; }
 }

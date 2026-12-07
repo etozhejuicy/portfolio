@@ -31,7 +31,7 @@ class MobileMenu {
     this.menu.classList.add("menu-show");
     document.body.classList.add("menu-open");
     this.openButton.setAttribute("aria-expanded", "true");
-    this.background = [...document.querySelectorAll("body > main, body > footer, body > .skip-link, .header-inner > :not(.menu)")]
+    this.background = [...document.querySelectorAll("body > main, body > footer, .header-inner > :not(.menu)")]
       .filter((node) => !node.inert);
     this.background.forEach((node) => { node.inert = true; });
     this.closeButton.focus();

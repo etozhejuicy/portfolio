@@ -1,0 +1,147 @@
+// Native dialog, styled with the shared modal UI-kit. No global modal overrides.
+html.work-preview-open {
+  overflow: hidden !important;
+}
+
+.modal.work-preview {
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  border: 0;
+  background: transparent;
+  overscroll-behavior: contain;
+  color: var(--surface-text);
+
+  &:not([open]) { display: none; }
+  &::backdrop { background: rgb(0 0 0 / 72%); }
+
+  .modal-dialog {
+    flex: 0 0 auto;
+    max-width: 900px;
+    min-width: 0;
+    background: light-dark(var(--white), var(--dark-grey-darker-1));
+    box-shadow: 0 20px 70px rgb(0 0 0 / 22%);
+    // The native top layer does not need the legacy scale-in animation.
+    transform: none;
+  }
+
+  .modal-header {
+    align-items: flex-start;
+    gap: 16px;
+  }
+
+  .modal-title {
+    font-size: clamp(1.25rem, 3vw, 1.75rem);
+    line-height: 1.25;
+    overflow-wrap: anywhere;
+    min-width: 0;
+  }
+
+  .btn-close {
+    @include button-color(neutral);
+    --btn-size: 44px;
+    --btn-padding-x: 0;
+    --btn-padding-y: 0;
+    width: var(--btn-size);
+    height: var(--btn-size);
+  }
+
+  .work-gallery {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-width: 0;
+  }
+
+  .work-gallery-stage {
+    display: grid;
+    place-items: center;
+    width: 100%;
+    height: clamp(150px, 52vh, 500px);
+    height: clamp(150px, 52dvh, 500px);
+    overflow: hidden;
+    border: 1px solid var(--surface-border);
+    border-radius: 12px;
+    background: color-mix(in srgb, var(--surface) 94%, var(--surface-text));
+  }
+
+  .work-gallery-image {
+    display: block;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    min-width: 0;
+    object-fit: contain;
+  }
+
+  .work-gallery-error { margin: 0; padding: 16px; text-align: center; }
+
+  .work-gallery-navigation {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .work-gallery-pagination {
+    flex: 1 1 auto;
+    flex-wrap: wrap;
+    gap: 6px;
+    min-width: 0;
+  }
+
+  .work-gallery-arrow,
+  .work-gallery-page {
+    --btn-size: 40px;
+    --btn-padding-x: 0;
+    --btn-padding-y: 0;
+    --btn-font-size: 0.875rem;
+    flex: 0 0 var(--btn-size);
+    width: var(--btn-size);
+    height: var(--btn-size);
+  }
+
+  .work-gallery-page.active { @include button-color(primary); }
+
+  .work-gallery-status {
+    font-size: 0.8125rem;
+    color: var(--black-80);
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .work-preview-body {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    padding-top: 16px;
+    border-top: 1px solid var(--surface-border);
+    overflow-wrap: anywhere;
+
+    p { margin: 0; line-height: 1.55; }
+  }
+
+  .work-preview-brief { font-size: 1.0625rem; font-weight: 500; }
+  .work-preview-subtitle { margin: 0; font-size: 1rem; font-weight: 700; }
+  .work-preview-description { display: flex; flex-direction: column; gap: 8px; }
+
+  .work-preview-footer {
+    justify-content: flex-start;
+    padding-top: 16px;
+    border-top: 1px solid var(--surface-border);
+
+    > .btn {
+      --btn-size: 44px;
+      --btn-font-size: 0.875rem;
+      flex: 0 1 auto;
+    }
+  }
+
+  @include breakpoint("sm") {
+    padding: 8px;
+    .modal-dialog { padding: 12px; }
+    .modal-content { gap: 12px; }
+    .work-gallery-arrow, .work-gallery-page { --btn-size: 36px; }
+    .work-preview-footer > .btn { flex: 1 1 auto; }
+  }
+}
