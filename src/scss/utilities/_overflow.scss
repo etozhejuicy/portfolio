@@ -1,0 +1,11 @@
+// Replaces src/scss/utilities/_overflow.scss.
+// Keeps legacy selectors: overflow-hidden, overflow-x-lg-auto, etc.
+@include utility-variants using ($bp) {
+  @each $property, $prefix in $overflow-directions {
+    @each $name, $value in $overflows {
+      .#{$prefix}#{$bp}-#{$name} {
+        #{$property}: $value !important;
+      }
+    }
+  }
+}

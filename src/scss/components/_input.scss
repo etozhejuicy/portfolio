@@ -1,0 +1,21 @@
+.input:not([type="checkbox"]):not([type="radio"]),
+input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="hidden"]):not([type="file"]):not([type="submit"]):not([type="button"]),
+textarea {
+	@include input;
+}
+
+textarea.input,
+textarea {
+	resize: vertical;
+}
+
+input[type="number"] {
+	appearance: textfield;
+
+	&::-webkit-outer-spin-button,
+	&::-webkit-inner-spin-button {
+		display: none;
+	}
+}
+
+.input-file { @include input-file; }

@@ -1,0 +1,12 @@
+.link {
+	&-icon {
+		display: inline;
+
+		& i {
+			display: inline-flex;
+			vertical-align: middle;
+		}
+	}
+}
+
+[id] { scroll-margin-block-start: 6rem; }

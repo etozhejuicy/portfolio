@@ -1,0 +1,7 @@
+@include utility-variants using ($bp) {
+  @each $name, $value in $radiuses {
+    .radius#{$bp}-#{$name} {
+      border-radius: $value !important;
+    }
+  }
+}

@@ -1,0 +1,6 @@
+// Responsive color utilities share the same token map as the theme.
+@include utility-variants using ($bp) {
+  @each $name, $color in $colors {
+    .bg#{$bp}-#{$name} { background: var(--#{$name}) !important; }
+  }
+}

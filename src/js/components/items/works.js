@@ -1,113 +1,75 @@
-import charts from "../../../json/items/works.json";
+import projects from "../../../json/items/works.json";
+
+function element(tag, className, text) {
+  const node = document.createElement(tag);
+  if (className) node.className = className;
+  if (text !== undefined) node.textContent = text;
+  return node;
+}
 
 class Items {
   constructor(limit = null) {
-    this.limit = limit;
-    this.events();
-    this.list;
-    this.items;
-    this.elems = [];
-  }
-
-  events() {
-    this.init();
-  }
-
-  init() {
-    this.list = document?.querySelector("[items-list]");
-
+    this.list = document.querySelector('[items-list="works"]');
     if (!this.list) return;
 
-    this.items = charts;
+    this.items = [...projects].sort((a, b) => Number(b.rate) - Number(a.rate));
+    this.elems = limit === null ? this.items : this.items.slice(0, limit);
+    this.heading = this.list.dataset.headingLevel === "3" ? "h3" : "h2";
+    this.list.replaceChildren(...this.elems.map((item, index) => this.render(item, index)));
+  }
 
-    //  sort items
-    this.items.sort((a, b) => {
-      var a1 = a.rate.toLowerCase();
-      var b1 = b.rate.toLowerCase();
-      return a1 > b1 ? -1 : a1 < b1 ? 1 : 0;
-    });
+  render(item, index) {
+    const row = element("li", "work-list-item");
+    const card = element("article", "card card-work");
+    const content = element("div", "card-content wow fadeIn");
+    const title = element(this.heading, "card-title", item.title);
+    title.id = `work-title-${index + 1}`;
+    card.setAttribute("aria-labelledby", title.id);
 
-    charts.forEach((item, index) => {
-      item.id = index + 1;
-    });
+    const imageBox = element("div", "card-image rounded");
+    const image = element("img");
+    image.src = item.image;
+    image.alt = `Скриншот проекта «${item.title}»`;
+    image.loading = "lazy";
+    image.decoding = "async";
+    imageBox.append(image);
 
-    this.elems = charts;
+    const body = element("div", "card-body");
+    body.append(element("p", "", item.brief));
+    if (item.category) {
+      body.append(element("span", "badge badge-primary fs-5 mt-10", item.category));
+    }
+    if (item.stacks?.length) {
+      const stackList = element("ul", "technology-list card-technologies mt-auto");
+      stackList.setAttribute("aria-label", "Технологии проекта");
+      stackList.setAttribute("role", "list");
+      item.stacks.forEach((stack) => stackList.append(element("li", "badge badge-red fs-5", stack)));
+      body.append(stackList);
+    }
 
-    this.elems = this.limit ? charts.slice(0, this.limit) : charts;
+    content.append(title, imageBox, body);
+    if (item.link || item.layout) {
+      const footer = element("div", "card-footer");
+      if (item.link) footer.append(this.link(item.link, "btn-blue", "fa-solid fa-link", `Сайт проекта «${item.title}»`));
+      if (item.layout) footer.append(this.link(item.layout, "btn-purple", "fa-brands fa-figma", `Макет проекта «${item.title}» в Figma`));
+      content.append(footer);
+    }
+    card.append(content);
+    row.append(card);
+    return row;
+  }
 
-    // foreach of items
-    this.elems.forEach((item) => {
-      const card = document.createElement("div");
-      card.className = "card card-work";
-
-      this.template = `
-                    <div class="card-content wow fadeIn" data-wow-duration="0.5s" data-wow-delay="0s">
-                        <h3 class="card-title">
-                          ${item.title}
-                        </h3>
-
-                        <div class="card-image rounded lazyload cursor-effect" data-expand="-10" item-id="${
-                          item.id
-                        }" data-modal-open="work-${item.id}">
-                          <img data-src="${
-                            item.image
-                          }" class="lazyload wow fadeIn" data-wow-duration="0.5s" data-wow-delay="0.5s" />
-                        </div>
-
-                        <div class="card-body">
-                            <p class="wow fadeIn" data-wow-duration="0.5s" data-wow-delay="0.25s">
-                                ${item.brief}
-                            </p>
-
-                            ${
-                              item.type
-                                ? `<div class="badge badge-yellow fs-5 mt-10">${item.category}</div>`
-                                : ""
-                            }
-
-                            ${
-                              item.stacks
-                                ? `<div class="d-flex mt-auto">` + item.stacks
-                                    .map((stack) => {
-                                      return `
-                                            <div class="badge badge-red fs-5">${stack}</div>
-                                            `;
-                                    })
-                                    .join("")
-                                    + `</div>`
-                                : ""
-                            }
-                        </div>
-
-                        <div class="card-footer">
-                          ${
-                            item.link
-                              ? `
-                              <a href="${item.link}" class="btn btn-blue btn-icon btn-sm w-100" target="_blank" rel="noopener noreferrer" title="Ссылка на источник">
-                                <i class="fa-solid fa-link"></i>
-                              </a>
-                              `
-                              : ""
-                          }
-                                                    ${
-                                                      item.layout
-                                                        ? `
-                              <a href="${item.layout}" class="btn btn-purple btn-icon btn-sm w-100" target="_blank" rel="noopener noreferrer" title="Ссылка на макет">
-                                <i class="fa-brands fa-figma"></i>
-                              </a>
-                              `
-                                                        : ""
-                                                    }
-                        </div>
-                    </div>
-                `;
-
-      console.log(Array.from(item.stacks));
-
-      card.innerHTML = this.template;
-
-      this.list.appendChild(card);
-    });
+  link(url, theme, icon, label) {
+    const link = element("a", `btn ${theme} btn-icon btn-sm w-100`);
+    link.href = url;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    link.title = `${label} (в новой вкладке)`;
+    link.setAttribute("aria-label", link.title);
+    const pictogram = element("i", icon);
+    pictogram.setAttribute("aria-hidden", "true");
+    link.append(pictogram);
+    return link;
   }
 }
 

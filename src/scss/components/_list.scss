@@ -1,0 +1,23 @@
+ul,
+ol {
+	padding-left: 20px;
+
+	& li {
+		margin-bottom: 0.5em;
+
+		&:last-of-type,
+		&:last-child {
+			margin-bottom: 0;
+		}
+	}
+
+	& > li {
+		&::marker {
+			color: var(--theme-color);
+		}
+	}
+
+	&:not([class]) {
+		margin: 1em 0;
+	}
+}

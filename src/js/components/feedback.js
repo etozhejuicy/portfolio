@@ -1,44 +1,41 @@
 class Feedback {
   constructor() {
-    this.events();
+    this.form = document.getElementById("my-form");
+    this.status = document.getElementById("my-form-status");
+    if (!this.form || !this.status) return;
+    this.button = this.form.querySelector('button[type="submit"]');
+    this.form.addEventListener("submit", (event) => this.submit(event));
   }
 
-  events() {
-    var form = document.getElementById("my-form");
+  setStatus(message, state) {
+    this.status.textContent = message;
+    this.status.dataset.state = state;
+  }
 
-    async function handleSubmit(event) {
-      event.preventDefault();
-      var status = document.getElementById("my-form-status");
-      var data = new FormData(event.target);
-      fetch(event.target.action, {
-        method: form.method,
-        body: data,
-        headers: {
-          Accept: "application/json",
-        },
-      })
-        .then((response) => {
-          if (response.ok) {
-            status.innerHTML = "Спасибо за вашу заявку!";
-            form.reset();
-          } else {
-            response.json().then((data) => {
-              if (Object.hasOwn(data, "errors")) {
-                status.innerHTML = data["errors"]
-                  .map((error) => error["message"])
-                  .join(", ");
-              } else {
-                status.innerHTML =
-                  "Упс! Возникла проблема с отправкой вашей формы";
-              }
-            });
-          }
-        })
-        .catch((error) => {
-          status.innerHTML = "Упс! Возникла проблема с отправкой вашей формы";
-        });
+  async submit(event) {
+    event.preventDefault();
+    if (this.button.disabled) return;
+    this.button.disabled = true;
+    this.form.setAttribute("aria-busy", "true");
+    this.setStatus("Отправляем сообщение…", "pending");
+    try {
+      const response = await fetch(this.form.action, {
+        method: this.form.method,
+        body: new FormData(this.form),
+        headers: { Accept: "application/json" },
+      });
+      if (!response.ok) {
+        this.setStatus("Не удалось отправить сообщение. Проверьте данные и попробуйте ещё раз или воспользуйтесь другим способом связи.", "error");
+        return;
+      }
+      this.form.reset();
+      this.setStatus("Спасибо! Ваше сообщение отправлено.", "success");
+    } catch {
+      this.setStatus("Не удалось отправить сообщение. Проверьте подключение к интернету и попробуйте ещё раз.", "error");
+    } finally {
+      this.form.removeAttribute("aria-busy");
+      this.button.disabled = false;
     }
-    form.addEventListener("submit", handleSubmit);
   }
 }
 

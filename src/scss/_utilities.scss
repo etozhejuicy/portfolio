@@ -1,0 +1,36 @@
+// 1. Foundation: reset, fonts, design tokens, shared Sass mixins.
+@import "./utilities/reset";
+@import "./utilities/fonts";
+@import "./utilities/variables";
+@import "./utilities/root";
+@import "./utilities/utility-responsive";
+@import "./utilities/functions";
+@import "./utilities/animation";
+
+// 2. Layout and positioning helpers.
+@import "./utilities/container";
+@import "./utilities/display";
+@import "./utilities/position";
+@import "./utilities/zindex"; // legacy min-width variant semantics
+@import "./utilities/flex";
+@import "./utilities/grid";
+@import "./utilities/layouts";      // existing flex layouts, preserved
+@import "./utilities/layouts-grid"; // new opt-in grid layouts
+
+@import "./utilities/layout";
+@import "./utilities/order";
+
+// 3. Spacing and sizing: one spacing source for both margin and padding.
+@import "./utilities/spacing";
+@import "./utilities/gap";
+@import "./utilities/size";
+@import "./utilities/overflow";
+
+// 4. Appearance.
+@import "./utilities/background";
+@import "./utilities/border";
+@import "./utilities/radius";
+@import "./utilities/shadow";
+
+// Existing Portfolio runtime markup.
+@import "./utilities/portfolio-compat";

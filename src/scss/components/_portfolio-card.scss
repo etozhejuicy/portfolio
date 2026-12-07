@@ -1,0 +1,82 @@
+// Portfolio work-card variant: keep the HTML emitted by items/works.js.
+.card {
+  &-title {
+    font-size: 1.25rem;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+  &-work {
+    --card-background-color: light-dark(var(--white), var(--dark-grey-darker-1));
+    --card-color: var(--default-text-color);
+    --card-border-radius: 1rem;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0rem 0.0625rem 0.0469rem 0rem rgba(255, 255, 255, 0.15) inset,
+      0rem -0.0625rem 0.0625rem 0rem rgba(0, 0, 0, 0.33) inset;
+    transition: 0.4s ease;
+
+    &:hover {
+      box-shadow: 0rem 0.0625rem 0.0469rem 0rem var(--primary) inset,
+        0rem -0.0625rem 0.0625rem 0rem var(--primary-dark) inset;
+      transform: scale(1.025);
+    }
+
+    & .card-content {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    & .card-image {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      box-shadow: 0rem 0.0625rem 0.0469rem 0rem rgba(255, 255, 255, 0.15) inset,
+        0rem -0.0625rem 0.0625rem 0rem rgba(0, 0, 0, 0.33) inset;
+      border-radius: calc(var(--card-border-radius, 1rem) / 2);
+      overflow: hidden;
+
+      & > img {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+    }
+
+    & .card-body {
+      display: flex;
+      flex-direction: column;
+      align-items: baseline;
+      flex: 1;
+      font-size: var(--body-font-size);
+
+      @media (min-width: 768px) {
+        min-height: 7rem;
+      }
+    }
+
+    & .card-footer {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      justify-content: flex-start;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-top: auto;
+
+      > .btn {
+        --btn-size: 2.85rem;
+        --btn-padding-x: 0;
+        width: var(--btn-size);
+        height: var(--btn-size);
+      }
+    }
+  }
+
+  &-footer { padding-top: 1rem; }
+}

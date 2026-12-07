@@ -1,7 +1,7 @@
 {
-  "name": "My App",
-  "description": "My App description",
-  "short_name": "My App",
+  "name": "Serj Portfolio — веб-разработка",
+  "description": "Портфолио веб-разработчика: проекты, технологии и контакты.",
+  "short_name": "Serj Portfolio",
   "icons": [
     {
       "src": "/favicon-72x72.png",
@@ -56,5 +56,6 @@
   "start_url": "/?source=pwa",
   "display": "standalone",
   "theme_color": "#ffffff",
-  "background_color": "#ffffff"
+  "background_color": "#ffffff",
+  "lang": "ru"
 }

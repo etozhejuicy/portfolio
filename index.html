@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="ru" style="display: none">
+<html lang="ru" class="layout-portfolio portfolio-index">
 
 <head>
   <meta charset="UTF-8" />
-  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Добро пожаловать в портфолио!</title>
+  <title>Serj Portfolio — веб-разработка</title>
+  <meta name="description" content="Портфолио веб-разработчика: создание лендингов и сложных сайтов, примеры работ и контакты." />
 
   <!-- favicon -->
   <link rel="apple-touch-icon" sizes="57x57" href="./favicon-57x57.png" />
@@ -35,112 +35,114 @@
 </head>
 
 <body>
+  <a class="skip-link" href="#main-content">Перейти к содержимому</a>
   <header class="header">
-    <a href="./" class="header-logo">
-      <img data-src="./logo.svg" class="lazyload" />
-    </a>
-    <nav class="nav nav-horizontal menu">
-      <button type="button" class="btn-burger" data-menu-close="">
-        <i class="fa-solid fa-xmark"></i>
-      </button>
+    <div class="header-inner">
+      <a href="./" class="header-logo" aria-label="Serj Portfolio — главная">
+        <img src="./logo.svg" alt="" />
+      </a>
+      <nav class="nav nav-horizontal menu" id="site-navigation" aria-label="Основная навигация">
+        <button type="button" class="btn btn-burger" data-menu-close="" aria-label="Закрыть меню">
+          <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+        </button>
 
-      <a href="./" class="nav-link">
-        Главная
-      </a>
-      <a href="./works.html" class="nav-link">
-        Работы
-      </a>
-      <a href="./about.html" class="nav-link">
-        Обо мне
-      </a>
-      <a href="./contacts.html" class="nav-link">
-        Контакты
-      </a>
+        <a href="./" class="nav-link active" aria-current="page">
+          Главная
+        </a>
+        <a href="./works.html" class="nav-link">
+          Работы
+        </a>
+        <a href="./about.html" class="nav-link">
+          Обо мне
+        </a>
+        <a href="./contacts.html" class="nav-link">
+          Контакты
+        </a>
 
-      <div class="menu-bottom">
-        <div>
-          © Serj Portfolio <span class="now"></span>
+        <div class="menu-bottom">
+          <div>
+            © <span class="now"></span> Serj Portfolio
+          </div>
         </div>
-      </div>
-    </nav>
+      </nav>
 
-    <a href="./contacts.html" class="btn btn-sm btn-sm--wider btn-yellow btn-header rounded-pill">
-      Записаться
-    </a>
+      <a href="./contacts.html" class="btn btn-sm btn-sm--wider btn-primary btn-header radius-pill">
+        Обсудить проект
+      </a>
 
-    <button type="button" class="btn-burger" data-menu-open="">
-      <i class="fa-solid fa-bars"></i>
-    </button>
+      <button type="button" class="btn btn-burger" data-menu-open="" aria-label="Открыть меню" aria-controls="site-navigation" aria-expanded="false">
+        <i class="fa-solid fa-bars" aria-hidden="true"></i>
+      </button>
+    </div>
   </header>
 
-  <main>
+  <main id="main-content" tabindex="-1">
     <section class="section-hero">
       <div class="container">
-        <h1 class="text-headline-1 fw-700 text-black wow" data-anim-effect="fadeIn" data-anim-duration="0.5s"
+        <h1 class="text-headline-1 fw-700 wow" data-anim-effect="fadeIn" data-anim-duration="0.5s"
           data-anim-delay="0s" id="typing-text">
-          Сайты с&nbsp;душой, в&nbsp;которые влюбляются с&nbsp;первого клика
+          Создаю сайты, которыми удобно пользоваться
         </h1>
-        <h2 class="text-headline-2 fs-6 text-black wow" data-anim-effect="fadeIn" data-anim-duration="0.5s"
+        <p class="text-headline-2 fs-6 wow hero-description" data-anim-effect="fadeIn" data-anim-duration="0.5s"
           data-anim-delay="0.25s">
-          Делаю проекты с душой и&nbsp;любовью <i class="fa-solid fa-heart text-red"></i>
-        </h2>
+          Разрабатываю лендинги и сложные сайты с нуля, уделяя внимание деталям и удобству интерфейса.
+        </p>
         <div class="section-hero--actions">
-          <a href="./works.html" class="btn btn-lg btn-lg--wider btn-icon btn-glass-yellow wow"
+          <a href="./works.html" class="btn btn-lg btn-lg--wider btn-icon btn-glass-primary wow"
             data-anim-duration="0.5s" data-anim-delay="0.5s">
-            <i class="fa-solid fa-briefcase"></i>
-            <span class="btn-icon-text">Все работы</span>
+            <i class="fa-solid fa-briefcase" aria-hidden="true"></i>
+            <span class="btn-icon-text">Смотреть работы</span>
           </a>
-          <a href="./contacts.html" class="btn btn-lg btn-lg--wider btn-icon btn-glass-yellow wow"
+          <a href="./contacts.html" class="btn btn-lg btn-lg--wider btn-icon btn-glass-primary wow"
             data-anim-duration="0.5s" data-anim-delay="0.5s">
-            <i class="fa-solid fa-comment"></i>
-            <span class="btn-icon-text">Написать мне</span>
+            <i class="fa-solid fa-comment" aria-hidden="true"></i>
+            <span class="btn-icon-text">Обсудить проект</span>
           </a>
         </div>
-        <div class="section-hero--logo">
-          <img data-src="./logo.svg" class="lazyload" />
+        <div class="section-hero--logo" aria-hidden="true">
+          <img src="./logo.svg" alt="" />
         </div>
       </div>
     </section>
 
-    <section class="section-about">
+    <section class="section-about" aria-labelledby="home-about-title">
       <div class="container">
         <div>
-          <img data-src="./images/bio.jpg" class="lazyload" alt="bio" />
+          <img src="./images/bio.jpg" loading="lazy" alt="Автор портфолио" />
         </div>
         <div>
-          <div class="badge badge-yellow">
-            Обо&nbsp;мне
-          </div>
+          <h2 class="badge badge-primary" id="home-about-title">Обо мне</h2>
           <ul>
             <li>
-              Более 30 успешных проектов за 5 лет
+              Опыт работы над более чем 30 проектами
             </li>
             <li>
-              Специализируюсь на лендингах и сложных сайтах с нуля
+              Специализируюсь на разработке лендингов и сложных сайтов с нуля
             </li>
             <li>
-              Мой подход: удобство и понятность для пользователя — всегда в приоритете
+              В приоритете — удобство интерфейса и понятная структура сайта
             </li>
           </ul>
-          <div>
-            <div class="badge badge-white">ViteJS</div>
-            <div class="badge badge-white">Vanilla JS</div>
-            <div class="badge badge-white">React</div>
-            <div class="badge badge-white">Vue</div>
-            <div class="badge badge-white">Figma</div>
-          </div>
+          <ul class="technology-list" role="list" aria-label="Технологии и инструменты">
+            <li class="badge badge-white">Vite</li>
+            <li class="badge badge-white">JavaScript</li>
+            <li class="badge badge-white">React</li>
+            <li class="badge badge-white">Vue</li>
+            <li class="badge badge-white">Figma</li>
+          </ul>
         </div>
       </div>
-      <div class=" blob">
-      </div>
+      <div class="blob" aria-hidden="true"></div>
     </section>
 
-    <section class="section-showroom">
+    <section class="section-showroom" aria-labelledby="featured-title">
       <div class="container">
-        <h3 class="h2">
-          Примеры работ
-        </h3>
-        <div class="works-list" items-list="works"></div>
+        <h2 class="h2" id="featured-title">Избранные работы</h2>
+        <ul class="works-list grid grid-cols-3 grid-lg-cols-2 grid-md-cols-1" items-list="works" data-heading-level="3" role="list" aria-label="Избранные проекты"></ul>
+        <noscript><p>Для просмотра карточек проектов включите JavaScript.</p></noscript>
+        <div class="works-actions">
+          <a href="./works.html" class="btn btn-lg btn-primary">Все работы</a>
+        </div>
       </div>
     </section>
   </main>
@@ -148,7 +150,7 @@
   <footer class="footer">
     <div class="container">
       <div class="footer-inner">
-        © Serj Portfolio <span class="now"></span>
+        © <span class="now"></span> Serj Portfolio
       </div>
     </div>
   </footer>

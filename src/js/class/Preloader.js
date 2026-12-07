@@ -18,7 +18,7 @@ class Preloader {
   }
 
   events() {
-    LenisScroll.lenis.stop();
+    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) LenisScroll.lenis.stop();
     window.addEventListener("DOMContentLoaded", () => {
       this.init();
     });
@@ -42,20 +42,25 @@ class Preloader {
   }
 
   init() {
-    if (this.options.init) {
+    if (this.options.init && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       let main = document.querySelector("main");
 
+      if (!main) { LenisScroll.lenis.start(); return; }
       loader.classList.add("preloader");
+      loader.setAttribute("role", "status");
+      loader.setAttribute("aria-label", "Загрузка страницы");
       loader.innerHTML = `
             <div class="preloader-container">
-                <div class="preloader-spinner"></div>
+                <div class="preloader-spinner" aria-hidden="true"></div>
             </div>
         `;
 
       main.parentElement.prepend(loader);
       this.animatedList();
     } else {
-      document.documentElement.style.display = 'block';
+      LenisScroll.lenis.start();
+      this.updateFinishState(true);
+      document.dispatchEvent(new Event('portfolio:ready'));
     }
   }
 
@@ -83,6 +88,7 @@ class Preloader {
       document.body.classList.remove(this.options.hiddenClass);
       LenisScroll.lenis.start();
       this.updateFinishState(true);
+      document.dispatchEvent(new Event("portfolio:ready"));
 
       setTimeout(() => {
         loader.remove();

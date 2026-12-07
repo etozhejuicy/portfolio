@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="ru" style="display: none">
+<html lang="ru" class="layout-portfolio portfolio-works">
 
 <head>
   <meta charset="UTF-8" />
-  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Мои работы</title>
+  <title>Работы — Serj Portfolio</title>
+  <meta name="description" content="Проекты в области веб-разработки: сайты, сервисы, используемые технологии и ссылки на проекты." />
 
   <!-- favicon -->
   <link rel="apple-touch-icon" sizes="57x57" href="./favicon-57x57.png" />
@@ -35,52 +35,54 @@
 </head>
 
 <body id="app">
+  <a class="skip-link" href="#main-content">Перейти к содержимому</a>
   <header class="header">
-    <a href="./" class="header-logo">
-      <img data-src="./logo.svg" class="lazyload" />
-    </a>
-    <nav class="nav nav-horizontal menu">
-      <button type="button" class="btn-burger" data-menu-close="">
-        <i class="fa-solid fa-xmark"></i>
-      </button>
+    <div class="header-inner">
+      <a href="./" class="header-logo" aria-label="Serj Portfolio — главная">
+        <img src="./logo.svg" alt="" />
+      </a>
+      <nav class="nav nav-horizontal menu" id="site-navigation" aria-label="Основная навигация">
+        <button type="button" class="btn btn-burger" data-menu-close="" aria-label="Закрыть меню">
+          <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+        </button>
 
-      <a href="./" class="nav-link">
-        Главная
-      </a>
-      <a href="./works.html" class="nav-link">
-        Работы
-      </a>
-      <a href="./about.html" class="nav-link">
-        Обо мне
-      </a>
-      <a href="./contacts.html" class="nav-link">
-        Контакты
-      </a>
+        <a href="./" class="nav-link">
+          Главная
+        </a>
+        <a href="./works.html" class="nav-link active" aria-current="page">
+          Работы
+        </a>
+        <a href="./about.html" class="nav-link">
+          Обо мне
+        </a>
+        <a href="./contacts.html" class="nav-link">
+          Контакты
+        </a>
 
-      <div class="menu-bottom">
-        <div>
-          © Serj Portfolio <span class="now"></span>
+        <div class="menu-bottom">
+          <div>
+            © <span class="now"></span> Serj Portfolio
+          </div>
         </div>
-      </div>
-    </nav>
+      </nav>
 
-    <a href="./contacts.html" class="btn btn-sm btn-sm--wider btn-yellow btn-header rounded-pill">
-      Записаться
-    </a>
+      <a href="./contacts.html" class="btn btn-sm btn-sm--wider btn-primary btn-header radius-pill">
+        Обсудить проект
+      </a>
 
-    <button type="button" class="btn-burger" data-menu-open="">
-      <i class="fa-solid fa-bars"></i>
-    </button>
+      <button type="button" class="btn btn-burger" data-menu-open="" aria-label="Открыть меню" aria-controls="site-navigation" aria-expanded="false">
+        <i class="fa-solid fa-bars" aria-hidden="true"></i>
+      </button>
+    </div>
   </header>
 
-   <main>
-    <section>
+  <main id="main-content" tabindex="-1">
+    <section aria-labelledby="works-title">
       <div class="container">
-        <h1>
-          Мои работы
-        </h1>
+        <h1 id="works-title">Мои работы</h1>
 
-        <div class="works-list" items-list="works"></div>
+        <ul class="works-list grid grid-cols-3 grid-lg-cols-2 grid-md-cols-1" items-list="works" data-heading-level="2" role="list" aria-label="Проекты портфолио"></ul>
+        <noscript><p>Для просмотра карточек проектов включите JavaScript.</p></noscript>
       </div>
     </section>
   </main>
@@ -88,7 +90,7 @@
   <footer class="footer">
     <div class="container">
       <div class="footer-inner">
-        © Serj Portfolio <span class="now"></span>
+        © <span class="now"></span> Serj Portfolio
       </div>
     </div>
   </footer>

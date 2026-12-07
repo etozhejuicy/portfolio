@@ -118,7 +118,7 @@
         height: var(--preloader-spinner-size);
         border-radius: 50%;
         border: var(--preloader-spinner-border-size) dotted transparent;
-        border-top-color: light-dark(var(--dark), var(--yellow));
+        border-top-color: var(--primary);
         animation: preloaderSpinner 2.15s linear infinite;
 
         &:before {
@@ -130,7 +130,7 @@
             bottom: 0.313rem;
             border-radius: 50%;
             border: var(--preloader-spinner-border-size) dotted transparent;
-            border-top-color: light-dark(var(--dark), var(--yellow));
+            border-top-color: var(--primary);
             animation: preloaderSpinner 3.15s linear infinite;
         }
 
@@ -143,7 +143,7 @@
             bottom: 0.938rem;
             border-radius: 50%;
             border: var(--preloader-spinner-border-size) dotted transparent;
-            border-top-color: light-dark(var(--dark), var(--yellow));
+            border-top-color: var(--primary);
             animation: preloaderSpinner 1.75s linear infinite;
         }
     }

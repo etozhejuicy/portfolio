@@ -1,27 +1,26 @@
 .badge {
-    position: relative;
-    z-index: 1;
-    display: inline-block;
-    padding: 0.25rem 0.5rem;
-    font-size: 1rem;
-    font-weight: 500;
-    line-height: 1;
-    color: var(--dark-black);
-    text-align: center;
-    vertical-align: baseline;
-    background-color: var(--white);
-    border-radius: 0.5rem;
+  @include badge;
 
-    &:empty {
-        display: none;
-    }
+  &-type,
+  &-country {
+    background-color: var(--ice);
+    color: var(--black);
 
-    &>a {
-        text-decoration: none;
+    & > img {
+      width: var(--body-font-size-sm);
+      height: var(--body-font-size-sm);
+      object-fit: cover;
+      border-radius: 100%;
+      overflow: hidden;
     }
+  }
+}
 
-    &-yellow {
-        background-color: var(--yellow);
-        border-color: var(--yellow-darker-2);
-    }
+// Portfolio variants also cover classes generated in JavaScript.
+.badge {
+  display: inline-flex;
+  &:empty { display: none; }
+  &-primary, &-yellow { background-color: var(--primary); color: var(--on-primary); }
+  &-white { background-color: var(--white); color: var(--dark-black); }
+  &-red, &-danger { background-color: var(--red); color: var(--white); }
 }

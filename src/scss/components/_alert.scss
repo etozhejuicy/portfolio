@@ -1,0 +1,31 @@
+.alert {
+  position: relative;
+  display: inline-block;
+  padding: var(--alert-padding-x) var(--alert-padding-y);
+  color: var(--alert-color);
+  line-height: 1;
+  font-weight: 700;
+  font-family: var(--alert-font-family);
+  font-size: var(--alert-font-size);
+  background-color: var(--alert-background-color);
+  border: 1px solid;
+  border-color: var(--alert-border-color);
+  border-radius: var(--alert-border-radius);
+  transition: 0.25s ease-in-out;
+
+  @each $value, $color in $colors {
+    &-#{$value} {
+      --alert-background-color: color-mix(
+        in srgb,
+        var(--#{$value}) 12%,
+        var(--default-body-color) 88%
+      );
+      --alert-color: var(--default-text-color);
+      --alert-border-color: color-mix(
+        in srgb,
+        var(--#{$value}) 12%,
+        var(--default-text-color) 88%
+      );
+    }
+  }
+}

@@ -1,0 +1,22 @@
+.quote {
+  &-block {
+    position: relative;
+    @include card;
+    margin: var(--block-margin) 0;
+    font-style: italic;
+
+    & quote {
+      padding-right: var(--block-padding);
+    }
+
+    &::after {
+      content: '❞';
+      position: absolute;
+      top: var(--card-padding-y, 16px);
+      right: var(--card-padding-x, 16px);
+      color: var(--quote-after-color);
+      user-select: none;
+      pointer-events: none;
+    }
+  }
+}

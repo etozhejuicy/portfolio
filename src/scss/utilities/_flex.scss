@@ -1,0 +1,114 @@
+// Replaces _flex.scss with a single configuration map.
+// Also generates missing responsive flex-1 variant.
+$flex-utilities: (
+  "flex": (
+    "row": (
+      flex-direction: row
+    ),
+    "row-reverse": (
+      flex-direction: row-reverse
+    ),
+    "column": (
+      flex-direction: column
+    ),
+    "column-reverse": (
+      flex-direction: column-reverse
+    ),
+    "wrap": (
+      flex-wrap: wrap
+    ),
+    "nowrap": (
+      flex-wrap: nowrap
+    ),
+    "0": (
+      flex: 0
+    ),
+    "1": (
+      flex: 1
+    ),
+    "1-auto": (
+      flex: 1 0 auto
+    ),
+    "auto": (
+      flex: auto
+    ),
+    "fill": (
+      flex: 1 0 0%
+    ),
+    "fit": (
+      flex: 1 1 0%
+    ),
+    "unset": (
+      flex: unset
+    )
+  ),
+  "align-self": (
+    "start": (
+      align-self: flex-start
+    ),
+    "end": (
+      align-self: flex-end
+    ),
+    "center": (
+      align-self: center
+    ),
+    "baseline": (
+      align-self: baseline
+    ),
+    "stretch": (
+      align-self: stretch
+    )
+  ),
+  "align-items": (
+    "start": (
+      align-items: flex-start
+    ),
+    "end": (
+      align-items: flex-end
+    ),
+    "center": (
+      align-items: center
+    ),
+    "baseline": (
+      align-items: baseline
+    ),
+    "stretch": (
+      align-items: stretch
+    )
+  ),
+  "justify-content": (
+    "start": (
+      justify-content: flex-start
+    ),
+    "center": (
+      justify-content: center
+    ),
+    "end": (
+      justify-content: flex-end
+    ),
+    "around": (
+      justify-content: space-around
+    ),
+    "between": (
+      justify-content: space-between
+    ),
+    "evenly": (
+      justify-content: space-evenly
+    ),
+    "stretch": (
+      justify-content: stretch
+    )
+  )
+);
+
+@include utility-variants using ($bp) {
+  @each $prefix, $values in $flex-utilities {
+    @each $name, $rules in $values {
+      .#{$prefix}#{$bp}-#{$name} {
+        @each $property, $value in $rules {
+          #{$property}: $value !important;
+        }
+      }
+    }
+  }
+}

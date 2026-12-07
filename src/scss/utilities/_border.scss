@@ -1,0 +1,28 @@
+// .border is an opt-in base. Width/style/color helpers remain independent.
+.border {
+  border-width: var(--border-width, 1px) !important;
+  border-style: var(--border-style, solid) !important;
+  border-color: var(--border-color, inherit) !important;
+}
+
+@include utility-variants using ($bp) {
+  @each $name, $color in $colors {
+    .border#{$bp}-#{$name} {
+      border-color: var(--#{$name}) !important;
+    }
+  }
+
+  @each $name, $width in $border-widths {
+    @if $name != auto {
+      .border#{$bp}-#{$name} {
+        border-width: $width !important;
+      }
+    }
+  }
+
+  @each $name, $style in $border-styles {
+    .border#{$bp}-#{$name} {
+      border-style: $style !important;
+    }
+  }
+}

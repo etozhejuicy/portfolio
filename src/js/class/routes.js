@@ -2,9 +2,9 @@ class Routes {
     constructor() {
         this.urls = {
             index: './',
-            works: './works',
-            about: './about',
-            contacts: './contacts',
+            works: './works.html',
+            about: './about.html',
+            contacts: './contacts.html',
         };
     }
 

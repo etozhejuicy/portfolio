@@ -1,0 +1,25 @@
+.layout {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--layout-gap);
+
+    &-left {
+        @include break-up('lg') {
+            grid-template-columns: minmax(260px, 25%) minmax(0, 1fr);
+        }
+    }
+
+    &-center {
+        @include break-up('lg') {
+            grid-template-columns: minmax(260px, 25%) minmax(0, 1fr) minmax(260px, 25%);
+        }
+    }
+
+    &-right {
+        @include break-up('lg') {
+            grid-template-columns: minmax(0, 1fr) minmax(260px, 25%);
+        }
+    }
+}
+.layout > * { min-width: 0; }
+@include breakpoint("lg") { .layout .sticky-top { position: static !important; } }

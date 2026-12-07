@@ -1,0 +1,13 @@
+@keyframes pulse {
+	0% {
+		transform: scale(120%);
+	}
+
+	75% {
+		transform: scale(60%);
+	}
+
+	100% {
+		transform: scale(100%);
+	}
+}

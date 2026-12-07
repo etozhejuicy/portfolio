@@ -1,69 +1,22 @@
+// Progressive enhancement: content remains visible until an animation actually starts.
 class Wow {
   constructor() {
-    this.options = {
-      selector: ".wow",
-      duration: 0.25,
-      delay: 0,
-      effect: "fadeIn",
-    };
-    this.objects = document.querySelectorAll(this.options.selector);
-    this.events();
-  }
-
-  events() {
-    if (!this.objects) return;
-
-    this.objects.forEach((el) => {
-      el.style.opacity = "0";
-    });
-
-    window.addEventListener("load", this.init());
-    window.addEventListener("scroll", this.init());
-    window.addEventListener("resize", this.init());
-
-    // console.log(Array.from(this.objects).map((o) => o.style.opacity))
+    document.addEventListener("DOMContentLoaded", () => this.init(), { once: true });
   }
 
   init() {
-    this.objects.forEach((el) => {
-        console.log(this.objects)
-      if (this.isElementInViewport(el)) {
-        this.options.duration =
-          el.getAttribute("data-anim-duration") || this.options.duration;
-        this.options.delay = el.getAttribute("data-anim-delay") || this.options.delay;
-        this.options.effect =
-          el.getAttribute("data-anim-effect") || this.options.effect;
-
-          console.log(this.options.delay, this.options.duration, this.options.effect, this.options.selector)
-
-        el.style.animation = "none";
-        el.style.transition = "none";
-
-        if (this.options.effect === "fadeIn") {
-          el.style.opacity = "1";
-          el.style.transition = `${this.options.duration}s ease ${this.options.delay}s`;
-        } else {
-          el.style.animation = `${this.options.effect}s ${this.options.duration} ease ${this.options.delay}s forwards`;
-        }
-
-        setTimeout(() => {
-          el.style.transition = "";
-        }, this.options.duration + this.options.delay);
-      } else {
-        el.style.opacity = "0";
-        el.style.animation = "none";
-        el.style.transition = "";
-      }
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return;
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(({ target, isIntersecting }) => {
+        if (!isIntersecting) return;
+        observer.unobserve(target);
+        const duration = target.dataset.animDuration || target.dataset.wowDuration || "0.5s";
+        const delay = target.dataset.animDelay || target.dataset.wowDelay || "0s";
+        const effect = target.dataset.animEffect || "fadeIn";
+        target.style.animation = `${effect} ${duration} ease ${delay} both`;
+      });
     });
-  }
-
-  isElementInViewport(el) {
-    const rect = el.getBoundingClientRect();
-    return (
-      rect.top <=
-        (window.innerHeight || document.documentElement.clientHeight) &&
-      rect.bottom >= 0
-    );
+    document.querySelectorAll(".wow").forEach((element) => observer.observe(element));
   }
 }
 

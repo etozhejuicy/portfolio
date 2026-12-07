@@ -1,0 +1,20 @@
+// The brand does not change between light and dark schemes.
+$dark-theme: false !default;
+@mixin portfolio-dark-theme {
+  color-scheme: dark;
+  --default-body-color: var(--dark);
+  --default-text-color: var(--light-grey);
+  --primary-ink: var(--primary-light);
+  --surface-border: color-mix(in srgb, var(--surface-text) 24%, var(--surface));
+}
+:root {
+  color-scheme: light;
+  --default-body-color: var(--light-grey);
+  --default-text-color: var(--dark);
+}
+@if $dark-theme { :root:not(.light) { @include portfolio-dark-theme; } }
+@media (prefers-color-scheme: dark) {
+  :root:not(.light) { @include portfolio-dark-theme; }
+}
+html.dark { @include portfolio-dark-theme; }
+html.light { color-scheme: light; }

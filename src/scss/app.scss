@@ -1,24 +1,12 @@
-// vendor
+// Vendor dependencies already provided by Portfolio; no new JS dependencies.
 @import "../../node_modules/wow.js/css/libs/animate.css";
 @import "../../node_modules/@fortawesome/fontawesome-free/css/all.min.css";
+@import "./vendor/glightbox";
 
-// vars
-@import "./variables";
-
-// components
-@import "./components/animation";
-@import "./components/badge";
-@import "./components/buttons";
-@import "./components/card";
-@import "./components/fonts";
-@import "./components/preloader";
-@import "./components/rounded";
-
-// site
-@import "./layouts/header";
-@import "./layouts/nav";
-@import "./layouts/menu";
-@import "./layouts/footer";
+@import "./utilities";
+@import "./config";
+@import "./components";
+@import "./layouts";
 
 *,
 *::before,
@@ -41,14 +29,14 @@ body {
   min-height: 100vh;
   padding: 0;
   margin: 0;
-  font-family: "SF UI Text";
+  font-family: var(--body-font-family);
   font-size: 1rem;
   font-style: normal;
   font-weight: 400;
   line-height: 1.4;
   letter-spacing: -0.03em;
-  color: light-dark(var(--dark), var(--light-grey));
-  background-color: light-dark(var(--light-grey), var(--dark));
+  color: var(--default-text-color);
+  background-color: var(--default-body-color);
   overflow-x: clip;
   -webkit-text-rendering: optimizeLegibility;
   -moz-text-rendering: optimizeLegibility;
@@ -140,7 +128,7 @@ main {
   width: 25rem;
   display: block;
   background-color: aliceblue;
-  background: linear-gradient(200deg, #0bc94a 0%, #752bec 100%);
+  background: linear-gradient(200deg, var(--primary) 0%, var(--primary-dark) 100%);
   aspect-ratio: 1;
   border-radius: 50px;
   filter: blur(100px);
@@ -287,7 +275,7 @@ main {
   }
 }
 
-.section-about {
+.portfolio-index .section-about {
   position: relative;
   z-index: 1;
   padding: 0;
@@ -357,22 +345,17 @@ main {
   background-color: light-dark(var(--white), var(--black));
 }
 
-.works {
-  &-list {
-    --list-gap: 1rem;
-    display: grid;
-    grid-template-columns: repeat(1, 1fr);
-    align-items: stretch;
-    flex-wrap: wrap;
-    gap: var(--list-gap);
-    width: 100%;
+// The works grid is configured via Claw utility classes in index/works.html.
+.works-list { --gap: 1rem; width: 100%; }
 
-    @media (min-width: 768px) {
-      grid-template-columns: repeat(2, 1fr);
-    }
-
-    @media (min-width: 992px) {
-      grid-template-columns: repeat(3, 1fr);
-    }
-  }
+section {
+  position: relative;
+  z-index: 1;
+  display: block;
+  padding: 3.5rem 0;
+  @include break-up("lg") { padding: 5rem 0; }
 }
+// Preserve fixed-header clearance on the work list page.
+.portfolio-works main { padding-top: 4rem; }
+
+@import "./layouts/portfolio-pages";

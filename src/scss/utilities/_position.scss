@@ -1,0 +1,13 @@
+@include utility-variants using ($bp) {
+  @each $name, $value in $positions {
+    .position#{$bp}-#{$name} {
+      position: $value !important;
+    }
+  }
+}
+
+.sticky-bottom {
+  bottom: 0;
+}
+
+.sticky-top { top: 90px; }
