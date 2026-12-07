@@ -77,72 +77,49 @@
 
   <main class="content" id="main-content" tabindex="-1">
     <section class="section section-content section-hero" aria-labelledby="contacts-title">
-      <div class="container">
-        <div class="row g-5">
-          <div class="col-12">
-            <div class="card card-contact" card-form="">
-              <div class="card-content">
-                <div class="card-header">
-                  <h1 class="card-title" id="contacts-title">Связаться со мной</h1>
+      <div class="container d-flex flex-column gap-48">
+        <div class="page-intro d-flex flex-column gap-12">
+          <h1 id="contacts-title">Связаться со мной</h1>
+          <p>Планируете новый сайт, хотите доработать существующий интерфейс или обсудить сотрудничество? Расскажите немного о задаче — это поможет понять, чем я могу быть полезен.</p>
+        </div>
+        <div class="card card-contact" card-form="">
+          <div class="card-content">
+            <div class="card-header">
+              <h2 class="card-title h4">Расскажите о проекте</h2>
+            </div>
+            <div class="card-body d-flex flex-column gap-16">
+              <p id="form-description">Опишите идею, желаемый результат и, если они уже известны, сроки. Можно также указать ссылку на сайт или макет. Все поля обязательны для заполнения.</p>
+              <form id="my-form" action="https://formspree.io/f/xzzplabv" method="POST" class="contact-form grid grid-cols-2 grid-md-cols-1 gap-16" aria-describedby="form-description">
+                <p class="form-status" id="my-form-status" role="status" aria-atomic="true"></p>
+                <div class="form-label d-flex flex-column gap-8 position-relative cursor-effect">
+                  <label for="name">Имя</label>
+                  <input name="name" type="text" class="form-control" autocomplete="name" id="name" placeholder="Иван Петров" required />
                 </div>
-                <div class="card-body">
-                  <p id="form-description">Расскажите о вашей задаче или задайте вопрос. Поля формы обязательны для заполнения.</p>
-                  <form id="my-form" action="https://formspree.io/f/xzzplabv" method="POST" class="row g-3" aria-describedby="form-description">
-                    <p class="col-12 form-status" id="my-form-status" role="status" aria-atomic="true"></p>
-                    <div class="col-12 col-md-6">
-                      <div class="form-label form-label-column form-relative cursor-effect">
-                        <label for="name">Имя</label>
-                        <input name="name" type="text" class="form-control" autocomplete="name" id="name" placeholder="Иван Петров" required />
-                      </div>
-                    </div>
-                    <div class="col-12 col-md-6">
-                      <div class="form-label form-label-column form-relative cursor-effect">
-                        <label for="email">Электронная почта</label>
-                        <input name="email" type="email" class="form-control" autocomplete="email" id="email" placeholder="example@mail.ru" required />
-                      </div>
-                    </div>
-                    <div class="col-12">
-                      <div class="form-label form-label-column form-relative cursor-effect">
-                          <label for="message">Сообщение</label>
-                          <textarea name="message" class="form-control" data-autosize="true" style="flex:unset;" rows="4" id="message" placeholder="Кратко опишите вашу задачу" required></textarea>
-                      </div>
-                    </div>
-                    <div class="col-12 col-md-4 offset-md-8">
-                      <button type="submit" class="btn btn-icon btn-outline-black btn-colored w-100">
-                        Отправить сообщение
-                      </button>
-                    </div>
-                  </form>
+                <div class="form-label d-flex flex-column gap-8 position-relative cursor-effect">
+                  <label for="email">Электронная почта</label>
+                  <input name="email" type="email" class="form-control" autocomplete="email" id="email" placeholder="example@mail.ru" required />
                 </div>
-              </div>
+                <div class="form-label form-message d-flex flex-column gap-8 position-relative cursor-effect">
+                  <label for="message">Сообщение</label>
+                  <textarea name="message" class="form-control" data-autosize="true" rows="4" id="message" placeholder="Кратко опишите вашу задачу" required></textarea>
+                </div>
+                <button type="submit" class="btn btn-icon btn-outline-black btn-colored form-submit">Отправить сообщение</button>
+              </form>
             </div>
           </div>
-          <div class="col-12">
-            <div class="row g-3">
-              <div class="col-12">
-                <h2 class="text-center fs-5" id="social-title">Другие способы связи</h2>
-              </div>
-              <div class="col-12">
-                <div class="row g-3 justify-content-center" aria-labelledby="social-title" role="group">
-                  <div class="col-auto">
-                    <a href="https://vk.com/kindsamurai_vk" target="_blank" rel="noopener noreferrer" class="btn btn-icon btn-vk btn-voluminous cursor-effect" data-contact-button="">
-                      <i class="fa-brands fa-vk" aria-hidden="true"></i>
-                      <span class="btn-icon-text">
-                        ВКонтакте
-                      </span>
-                    </a>
-                  </div>
-                  <div class="col-auto">
-                    <a href="https://t.me/black_magic_101" target="_blank" rel="noopener noreferrer" class="btn btn-icon btn-blue btn-voluminous cursor-effect" data-contact-button="">
-                      <i class="fa-brands fa-telegram" aria-hidden="true"></i>
-                      <span class="btn-icon-text">
-                        Telegram
-                      </span>
-                    </a>
-                  </div>
-                </div>
-              </div>
-            </div>
+        </div>
+        <div class="d-flex flex-column align-items-center gap-16 text-center w-100">
+          <h2 class="h5" id="social-title">Другие способы связи</h2>
+          <p>Если вам удобнее общаться в мессенджере или социальной сети, напишите мне напрямую.</p>
+          <div class="d-flex flex-wrap justify-content-center gap-12" role="group" aria-labelledby="social-title">
+            <a href="https://vk.com/kindsamurai_vk" target="_blank" rel="noopener noreferrer" class="btn btn-icon btn-vk btn-voluminous cursor-effect" data-contact-button="">
+              <i class="fa-brands fa-vk" aria-hidden="true"></i>
+              <span class="btn-icon-text">ВКонтакте</span>
+            </a>
+            <a href="https://t.me/black_magic_101" target="_blank" rel="noopener noreferrer" class="btn btn-icon btn-blue btn-voluminous cursor-effect" data-contact-button="">
+              <i class="fa-brands fa-telegram" aria-hidden="true"></i>
+              <span class="btn-icon-text">Telegram</span>
+            </a>
           </div>
         </div>
       </div>

@@ -91,30 +91,66 @@
     <section class="section section-content section-description" id="about-description" aria-labelledby="about-title">
       <div class="container">
         <div class="circle" aria-hidden="true"></div>
-        <div class="row g-3">
-          <div class="col-12" title-lines-animation="">
-            <h1 class="h1 section-description-title text-black text-center" id="about-title">Обо мне</h1>
+        <div class="about-intro d-flex flex-column gap-16 text-center">
+          <h1 class="h1 section-description-title text-black" id="about-title" title-lines-animation="">Обо мне</h1>
+          <p class="h3 section-description-title text-black" title-lines-animation="">Создаю сайты с вниманием к деталям и заботой о пользователях.</p>
+          <p class="fs-5 section-description-text text-black" text-lines-animation="">Занимаюсь фронтенд-разработкой: от лендингов до сложных сайтов. Люблю превращать дизайн в работающий интерфейс, продумывать его структуру и поведение на разных устройствах.</p>
+        </div>
+      </div>
+    </section>
+    <section class="section about-experience" aria-labelledby="experience-title">
+      <div class="container d-flex flex-column gap-32">
+        <div class="page-intro d-flex flex-column gap-12">
+          <h2 id="experience-title">Мой опыт</h2>
+          <p>За время работы участвовал в создании более 30 проектов. В портфолио собраны работы для разных сфер: от коммерческих сайтов до образовательных и культурных инициатив.</p>
+        </div>
+        <ul class="about-facts grid grid-cols-3 grid-md-cols-1 gap-16" role="list" aria-label="Опыт в проектах">
+          <li class="card about-fact d-flex flex-column gap-8">
+            <span class="about-fact-value">30+</span>
+            <h3 class="h5">Проектов</h3>
+            <p>Лендинги, сайты компаний и веб-сервисы.</p>
+          </li>
+          <li class="card about-fact d-flex flex-column gap-8">
+            <span class="about-fact-value">Frontend</span>
+            <h3 class="h5">Интерфейсы</h3>
+            <p>Адаптивная вёрстка, интерактивные элементы и работа с дизайн-макетами.</p>
+          </li>
+          <li class="card about-fact d-flex flex-column gap-8">
+            <span class="about-fact-value">UI</span>
+            <h3 class="h5">Архитектура стилей</h3>
+            <p>Компоненты, общие переменные и переиспользуемые SCSS-утилиты.</p>
+          </li>
+        </ul>
+        <div class="grid grid-cols-2 grid-md-cols-1 gap-24">
+          <div class="d-flex flex-column gap-12">
+            <h3 class="h4">Технологии и инструменты</h3>
+            <p>Использую инструменты в зависимости от задачи и архитектуры проекта.</p>
+            <ul class="technology-list" role="list" aria-label="Технологии и инструменты">
+              <li class="badge technology-tag">HTML</li>
+              <li class="badge technology-tag">SCSS</li>
+              <li class="badge technology-tag">JavaScript</li>
+              <li class="badge technology-tag">React</li>
+              <li class="badge technology-tag">Vue</li>
+              <li class="badge technology-tag">Vite</li>
+              <li class="badge technology-tag">Figma</li>
+            </ul>
           </div>
-          <div class="col-12" title-lines-animation="">
-            <p class="h3 section-description-title text-black text-center">Создаю сайты с вниманием к деталям и заботой о пользователях.</p>
-          </div>
-          <div class="col-12">
-            <p class="fs-5 section-description-text text-black text-center" text-lines-animation="">
-              Занимаюсь веб-разработкой. Специализируюсь на лендингах и сложных сайтах, которые разрабатываю с нуля. В работе уделяю особое внимание удобству, понятной структуре и взаимодействию с интерфейсом.
-            </p>
-          </div>
-          <div class="col-12">
-            <p class="fs-5 section-description-text text-black text-center" text-lines-animation="">
-              Если вам нужна консультация, помощь с веб-разработкой или создание сайта с нуля, <a href="./contacts.html" class="link cursor-effect">свяжитесь со мной</a>.
-            </p>
+          <div class="d-flex flex-column gap-12">
+            <h3 class="h4">Как я подхожу к работе</h3>
+            <p>Стараюсь делать интерфейсы понятными, а код — последовательным и удобным для дальнейшей поддержки. Уделяю внимание семантике HTML, адаптивности, состояниям компонентов и анимациям.</p>
           </div>
         </div>
+        <a href="./works.html" class="btn btn-primary w-fit">Посмотреть работы</a>
       </div>
     </section>
     <div class="section section-content section-over">
       <div class="container">
         <div class="section-over-content">
-          <p class="h3 text-center" over-lines-animation="">Спасибо за интерес к моим работам!</p>
+          <div class="d-flex flex-column align-items-center gap-16 text-center">
+            <h2 class="h3" over-lines-animation="">Есть идея для проекта?</h2>
+            <p>Если вам нужна помощь с интерфейсом или разработкой сайта с нуля, давайте обсудим задачу.</p>
+            <a href="./contacts.html" class="btn btn-primary">Обсудить проект</a>
+          </div>
         </div>
       </div>
     </div>

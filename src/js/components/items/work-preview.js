@@ -59,6 +59,16 @@ export default class WorkPreview {
     this.dialog.append(panel);
     document.body.append(this.dialog);
 
+    const resizePagination = () => {
+      if (this.dialog.open) this.updatePagination();
+    };
+    if (typeof ResizeObserver === "function") {
+      this.paginationObserver = new ResizeObserver(resizePagination);
+      this.paginationObserver.observe(this.pagination);
+    } else {
+      window.addEventListener("resize", resizePagination);
+    }
+
     this.closeButton.addEventListener("click", () => this.dialog.close());
     // Close only when both the press and click occur on the overlay.
     this.dialog.addEventListener("pointerdown", (event) => { this.backdropPressed = event.target === this.dialog; });
@@ -147,6 +157,7 @@ export default class WorkPreview {
     this.showSlide(0);
     this.dialog.showModal();
     this.dialog.classList.add("show");
+    this.updatePagination();
     this.resumeLenis = !LenisScroll.lenis.isStopped;
     LenisScroll.stop();
     document.documentElement.classList.add("work-preview-open");
@@ -170,11 +181,38 @@ export default class WorkPreview {
     this.stage.replaceChildren(image);
     image.src = this.images[this.index];
     this.status.textContent = `Изображение ${this.index + 1} из ${this.images.length}`;
+    this.updatePagination();
+  }
+
+  // Show as many numbered buttons as fit; center the active one where possible.
+  // Read actual available width, not the viewport, so a resized modal works too.
+  updatePagination() {
+    if (!this.dots?.length) return;
+    const styles = getComputedStyle(this.pagination);
+    const size = parseFloat(styles.getPropertyValue("--gallery-page-size")) || 40;
+    const gap = parseFloat(styles.columnGap) || 0;
+    const width = this.pagination.clientWidth;
+    const count = this.dots.length;
+    const capacity = Math.max(1, Math.min(count, Math.floor((width + gap) / (size + gap))));
+    const start = Math.max(0, Math.min(this.index - Math.floor(capacity / 2), count - capacity));
+    const end = start + capacity;
+    const focused = document.activeElement;
+    let moveFocus = false;
+
     this.dots.forEach((dot, i) => {
-      dot.classList.toggle("active", i === this.index);
-      if (i === this.index) dot.setAttribute("aria-current", "true");
+      const active = i === this.index;
+      const visible = i >= start && i < end;
+      if (!visible && dot === focused) moveFocus = true;
+      dot.hidden = !visible;
+      dot.classList.toggle("active", active);
+      // A subdued edge indicates that there are more images outside the window.
+      dot.classList.toggle("is-edge", !active && visible && (
+        (i === start && start > 0) || (i === end - 1 && end < count)
+      ));
+      if (active) dot.setAttribute("aria-current", "true");
       else dot.removeAttribute("aria-current");
     });
+    if (moveFocus) this.dots[this.index].focus({ preventScroll: true });
   }
 
   cleanup() {

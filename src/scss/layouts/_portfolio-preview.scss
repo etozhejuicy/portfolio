@@ -77,16 +77,21 @@ html.work-preview-open {
   .work-gallery-error { margin: 0; padding: 16px; text-align: center; }
 
   .work-gallery-navigation {
+    min-width: 0;
     display: flex;
     align-items: center;
     gap: 8px;
   }
 
   .work-gallery-pagination {
-    flex: 1 1 auto;
-    flex-wrap: wrap;
+    --gallery-page-size: 40px;
+    flex: 1 1 0;
+    flex-wrap: nowrap;
     gap: 6px;
     min-width: 0;
+    // The JavaScript window fits this track; clip any rounding at the edges.
+    overflow: hidden;
+    padding-block: 4px;
   }
 
   .work-gallery-arrow,
@@ -100,7 +105,15 @@ html.work-preview-open {
     height: var(--btn-size);
   }
 
-  .work-gallery-page.active { @include button-color(primary); }
+  .work-gallery-page {
+    --btn-size: var(--gallery-page-size);
+    min-width: 0;
+    min-height: 0;
+    &[hidden] { display: none !important; }
+    &.is-edge { opacity: 0.65; transform: scale(0.86); }
+    &:focus-visible { outline: 2px solid var(--primary-ink); outline-offset: -3px; }
+    &.active { @include button-color(primary); }
+  }
 
   .work-gallery-status {
     font-size: 0.8125rem;
@@ -141,7 +154,8 @@ html.work-preview-open {
     padding: 8px;
     .modal-dialog { padding: 12px; }
     .modal-content { gap: 12px; }
-    .work-gallery-arrow, .work-gallery-page { --btn-size: 36px; }
+    .work-gallery-arrow { --btn-size: 36px; }
+    .work-gallery-pagination { --gallery-page-size: 36px; }
     .work-preview-footer > .btn { flex: 1 1 auto; }
   }
 }

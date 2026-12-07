@@ -1,4 +1,4 @@
-// Page-specific layout for the original JS-generated About and Contacts views.
+// Page-specific layout for About, Works and Contacts.
 .portfolio-about {
   .section-about {
     min-height: 100svh;
@@ -10,7 +10,6 @@
       align-items: center;
       justify-content: center;
       gap: 2rem;
-      > div:first-of-type, > div:last-of-type { order: initial; padding: 0; }
     }
   }
   .section-about-logo .big {
@@ -41,7 +40,22 @@
 }
 .portfolio-contacts {
   .section-hero > .container { justify-content: center; }
-  .section-hero > .container > .row { width: 100%; margin-inline: 0; }
+  .section-hero { padding-bottom: 48px; }
+  .card-contact, .contact-form { width: 100%; min-width: 0; }
+  .contact-form {
+    > * { min-width: 0; }
+    > :is(.form-status, .form-message, .form-submit) { grid-column: 1 / -1; }
+    .form-status:empty {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+    .form-message textarea { flex: unset; }
+    .form-submit { justify-self: end; }
+    @include breakpoint("md") { .form-submit { justify-self: stretch; } }
+  }
   // The legacy bg-danger is used decoratively for the contact form, not as an error state.
   [card-form].bg-danger {
     background: var(--primary-soft) !important;
@@ -52,6 +66,42 @@
     --primary-ink: var(--primary-ink-on-light);
     .text-black { color: var(--on-primary); }
   }
-  .form-label-column { display: flex; flex-direction: column; gap: 0.5rem; }
-  .form-relative { position: relative; }
+}
+
+// Keep the description readable when its scroll animation is disabled.
+html.portfolio-about:not(.about-animated) .section-description { background: var(--primary-soft); }
+
+// Shared descriptive content; layout spacing remains in the utility layer.
+.page-intro {
+  max-width: 76ch;
+  :is(h1, h2, p) { margin: 0; }
+  p { line-height: 1.65; color: var(--surface-text); }
+}
+
+.portfolio-about {
+  .about-intro { max-width: 76ch; margin-inline: auto; }
+  .about-experience {
+    :is(h2, h3, p) { margin: 0; }
+    p { line-height: 1.6; }
+  }
+  .about-facts {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    > .about-fact {
+      min-width: 0;
+      margin: 0;
+      padding: 24px;
+      border: 1px solid var(--surface-border);
+      background: var(--surface);
+      color: var(--surface-text);
+    }
+  }
+  .about-fact-value {
+    color: var(--primary-ink);
+    font-size: clamp(1.75rem, 3vw, 2.5rem);
+    font-weight: 700;
+    line-height: 1.1;
+    overflow-wrap: anywhere;
+  }
 }
