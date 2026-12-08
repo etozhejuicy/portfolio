@@ -237,7 +237,7 @@ main {
     z-index: -1;
     width: 10rem;
     height: 10rem;
-    opacity: 0.5;
+    opacity: 0.125;
     animation-name: infiniteRotation;
     animation-duration: 40s;
     animation-direction: normal;
@@ -259,7 +259,6 @@ main {
       right: 0;
       width: 16rem;
       height: 16rem;
-      opacity: 1;
     }
 
     @media (min-width: 1200px) {

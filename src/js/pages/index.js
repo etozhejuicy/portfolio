@@ -1,3 +1,3 @@
 import Items from "../components/items/works";
 
-new Items(5);
+new Items(6);
